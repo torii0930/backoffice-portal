@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>バックオフィス ポータル</title>
+<style>
+  :root {
+    --primary: #2563eb;
+    --primary-dark: #1e40af;
+    --accent: #0ea5e9;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #1e293b;
+    --text-sub: #64748b;
+    --border: #e2e8f0;
+    --shadow: 0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.04);
+    --shadow-hover: 0 10px 25px rgba(37,99,235,.12);
+    --radius: 14px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", Meiryo, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { text-decoration: none; color: inherit; }
+
+  /* ===== Header ===== */
+  header {
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary) 55%, var(--accent));
+    color: #fff;
+    padding: 22px 0;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .header-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .logo {
+    width: 44px; height: 44px;
+    background: rgba(255,255,255,.18);
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 12px;
+    display: grid; place-items: center;
+    font-size: 22px; font-weight: 700;
+    backdrop-filter: blur(4px);
+  }
+  .brand h1 { font-size: 1.25rem; font-weight: 700; letter-spacing: .02em; }
+  .brand p { font-size: .8rem; opacity: .85; }
+  .header-right { display: flex; align-items: center; gap: 16px; }
+  .clock { font-size: .9rem; text-align: right; opacity: .95; }
+  .user-chip {
+    display: flex; align-items: center; gap: 9px;
+    background: rgba(255,255,255,.15);
+    padding: 7px 14px; border-radius: 999px;
+    font-size: .88rem;
+    border: 1px solid rgba(255,255,255,.25);
+  }
+  .avatar {
+    width: 26px; height: 26px; border-radius: 50%;
+    background: #fff; color: var(--primary-dark);
+    display: grid; place-items: center; font-weight: 700; font-size: .8rem;
+  }
+
+  /* ===== Layout ===== */
+  .container { max-width: 1180px; margin: 0 auto; padding: 30px 24px 60px; }
+  .layout { display: grid; grid-template-columns: 1fr 320px; gap: 26px; }
+  section { margin-bottom: 30px; }
+  .section-title {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 1.05rem; font-weight: 700; margin-bottom: 16px; color: var(--text);
+  }
+  .section-title::before {
+    content: ""; width: 5px; height: 20px;
+    background: linear-gradient(var(--primary), var(--accent));
+    border-radius: 3px;
+  }
+
+  /* ===== Quick links ===== */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 14px;
+  }
+  .tile {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 16px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    cursor: pointer;
+  }
+  .tile:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--primary);
+  }
+  .tile .ico {
+    width: 52px; height: 52px; margin: 0 auto 12px;
+    border-radius: 14px; display: grid; place-items: center;
+    font-size: 26px;
+    background: #eff6ff;
+  }
+  .tile h3 { font-size: .95rem; font-weight: 600; }
+  .tile p { font-size: .75rem; color: var(--text-sub); margin-top: 4px; }
+
+  /* ===== Announcements ===== */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .news-item {
+    display: flex; gap: 14px; align-items: flex-start;
+    padding: 15px 20px;
+    border-bottom: 1px solid var(--border);
+    transition: background .15s;
+  }
+  .news-item:last-child { border-bottom: none; }
+  .news-item:hover { background: #f8fafc; }
+  .news-date { font-size: .78rem; color: var(--text-sub); white-space: nowrap; padding-top: 2px; min-width: 78px; }
+  .tag {
+    display: inline-block; font-size: .68rem; font-weight: 700;
+    padding: 2px 9px; border-radius: 999px; margin-right: 8px; vertical-align: middle;
+  }
+  .tag.info { background: #dbeafe; color: #1e40af; }
+  .tag.must { background: #fee2e2; color: #b91c1c; }
+  .tag.hr   { background: #dcfce7; color: #15803d; }
+  .tag.sys  { background: #f3e8ff; color: #7e22ce; }
+  .news-body { font-size: .9rem; }
+  .news-body a:hover { color: var(--primary); text-decoration: underline; }
+
+  /* ===== Side widgets ===== */
+  .widget { margin-bottom: 22px; }
+  .widget-head {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-bottom: none;
+    border-radius: var(--radius) var(--radius) 0 0;
+    padding: 13px 18px; font-weight: 700; font-size: .92rem;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .widget-body {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 0 0 var(--radius) var(--radius);
+    padding: 6px 18px 14px;
+  }
+  .link-list li {
+    list-style: none;
+    padding: 11px 0;
+    border-bottom: 1px dashed var(--border);
+    font-size: .9rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .link-list li:last-child { border-bottom: none; }
+  .link-list a { display: flex; align-items: center; gap: 9px; }
+  .link-list a:hover { color: var(--primary); }
+  .chev { color: var(--text-sub); font-size: .85rem; }
+
+  .contact-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 9px 0; font-size: .88rem; border-bottom: 1px dashed var(--border);
+  }
+  .contact-row:last-child { border-bottom: none; }
+  .contact-row .num { font-weight: 700; color: var(--primary-dark); }
+
+  .schedule-item { display: flex; gap: 12px; padding: 9px 0; font-size: .87rem; border-bottom: 1px dashed var(--border); }
+  .schedule-item:last-child { border-bottom: none; }
+  .schedule-item .time { font-weight: 700; color: var(--primary); min-width: 50px; }
+
+  /* ===== Footer ===== */
+  footer {
+    background: #0f172a; color: #cbd5e1;
+    padding: 28px 24px; text-align: center; font-size: .82rem;
+  }
+  footer a { color: #93c5fd; }
+  footer a:hover { text-decoration: underline; }
+  .footer-links { margin-bottom: 10px; display: flex; gap: 22px; justify-content: center; flex-wrap: wrap; }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 520px) {
+    .clock { display: none; }
+    .brand h1 { font-size: 1.05rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="logo">B</div>
+      <div>
+        <h1>バックオフィス ポータル</h1>
+        <p>管理本部 / 総務・経理・人事・法務</p>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="clock" id="clock">--:--</div>
+      <div class="user-chip">
+        <span class="avatar">T</span>
+        <span>田中 太郎 さん</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="layout">
+
+    <!-- ===== Main ===== -->
+    <main>
+      <!-- Quick links -->
+      <section>
+        <div class="section-title">クイックリンク（各種申請・手続き）</div>
+        <div class="grid">
+          <a class="tile"><div class="ico">📝</div><h3>稟議申請</h3><p>ワークフロー</p></a>
+          <a class="tile"><div class="ico">🧾</div><h3>経費精算</h3><p>立替・交通費</p></a>
+          <a class="tile"><div class="ico">🏖️</div><h3>勤怠・休暇</h3><p>打刻 / 申請</p></a>
+          <a class="tile"><div class="ico">📦</div><h3>備品購入</h3><p>発注依頼</p></a>
+          <a class="tile"><div class="ico">👥</div><h3>人事手続き</h3><p>各種届出</p></a>
+          <a class="tile"><div class="ico">🪑</div><h3>会議室予約</h3><p>設備予約</p></a>
+          <a class="tile"><div class="ico">📑</div><h3>契約書管理</h3><p>法務確認</p></a>
+          <a class="tile"><div class="ico">💳</div><h3>支払依頼</h3><p>請求書処理</p></a>
+        </div>
+      </section>
+
+      <!-- Announcements -->
+      <section>
+        <div class="section-title">お知らせ</div>
+        <div class="card">
+          <div class="news-item">
+            <div class="news-date">2026/06/05</div>
+            <div class="news-body">
+              <span class="tag must">要対応</span>
+              <a href="#"><strong>【締切 6/15】6月度 経費精算の提出をお願いします</strong></a><br>
+              5月分の立替経費は6月15日（月）までに経費精算システムよりご提出ください。
+            </div>
+          </div>
+          <div class="news-item">
+            <div class="news-date">2026/06/03</div>
+            <div class="news-body">
+              <span class="tag hr">人事</span>
+              <a href="#">夏季休暇取得のご案内（7月〜9月）</a><br>
+              夏季特別休暇の取得期間と申請方法についてご確認ください。
+            </div>
+          </div>
+          <div class="news-item">
+            <div class="news-date">2026/06/02</div>
+            <div class="news-body">
+              <span class="tag sys">システム</span>
+              <a href="#">ワークフローシステム メンテナンス（6/8 22:00〜）</a><br>
+              定期メンテナンスのため一時的にご利用いただけません。
+            </div>
+          </div>
+          <div class="news-item">
+            <div class="news-date">2026/05/28</div>
+            <div class="news-body">
+              <span class="tag info">お知らせ</span>
+              <a href="#">就業規則の一部改定について</a><br>
+              在宅勤務制度の対象範囲を拡大しました。詳細は規程集をご確認ください。
+            </div>
+          </div>
+          <div class="news-item">
+            <div class="news-date">2026/05/25</div>
+            <div class="news-body">
+              <span class="tag info">お知らせ</span>
+              <a href="#">社内アンケート（職場環境）へのご協力のお願い</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Manuals -->
+      <section>
+        <div class="section-title">マニュアル・規程集</div>
+        <div class="card">
+          <ul class="link-list" style="padding: 6px 20px 12px;">
+            <li><a href="#">📘 経費精算マニュアル（最新版）</a><span class="chev">PDF ›</span></li>
+            <li><a href="#">📗 稟議・ワークフロー操作ガイド</a><span class="chev">PDF ›</span></li>
+            <li><a href="#">📕 就業規則・各種規程集</a><span class="chev">›</span></li>
+            <li><a href="#">📙 勤怠システム 操作手順</a><span class="chev">PDF ›</span></li>
+            <li><a href="#">📓 各種様式・テンプレート集</a><span class="chev">›</span></li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===== Sidebar ===== -->
+    <aside>
+      <div class="widget">
+        <div class="widget-head">📅 今日の予定</div>
+        <div class="widget-body">
+          <div class="schedule-item"><span class="time">10:00</span><span>月次決算 進捗ミーティング（会議室A）</span></div>
+          <div class="schedule-item"><span class="time">13:30</span><span>新入社員 入社手続き対応</span></div>
+          <div class="schedule-item"><span class="time">16:00</span><span>請求書 支払処理 締め</span></div>
+        </div>
+      </div>
+
+      <div class="widget">
+        <div class="widget-head">🔗 よく使うシステム</div>
+        <div class="widget-body">
+          <ul class="link-list">
+            <li><a href="#">🖥️ 勤怠管理システム</a><span class="chev">›</span></li>
+            <li><a href="#">📊 会計システム</a><span class="chev">›</span></li>
+            <li><a href="#">👤 人事給与システム</a><span class="chev">›</span></li>
+            <li><a href="#">📁 共有ファイルサーバー</a><span class="chev">›</span></li>
+            <li><a href="#">✉️ Webメール</a><span class="chev">›</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="widget">
+        <div class="widget-head">☎️ 社内連絡先</div>
+        <div class="widget-body">
+          <div class="contact-row"><span>総務課</span><span class="num">内線 1101</span></div>
+          <div class="contact-row"><span>経理課</span><span class="num">内線 1201</span></div>
+          <div class="contact-row"><span>人事課</span><span class="num">内線 1301</span></div>
+          <div class="contact-row"><span>情報システム</span><span class="num">内線 1401</span></div>
+          <div class="contact-row"><span>ヘルプデスク</span><span class="num">内線 1500</span></div>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+</div>
+
+<footer>
+  <div class="footer-links">
+    <a href="#">サイトについて</a>
+    <a href="#">問い合わせ</a>
+    <a href="#">FAQ</a>
+    <a href="#">プライバシーポリシー</a>
+  </div>
+  <div>© 2026 株式会社サンプル 管理本部 バックオフィスポータル. 社外秘 - 関係者限り.</div>
+</footer>
+
+<script>
+  // 時計表示
+  function updateClock() {
+    const now = new Date();
+    const days = ['日','月','火','水','木','金','土'];
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, '0');
+    const d = String(now.getDate()).padStart(2, '0');
+    const w = days[now.getDay()];
+    const hh = String(now.getHours()).padStart(2, '0');
+    const mm = String(now.getMinutes()).padStart(2, '0');
+    document.getElementById('clock').innerHTML =
+      `${y}/${m}/${d} (${w})<br>${hh}:${mm}`;
+  }
+  updateClock();
+  setInterval(updateClock, 1000 * 30);
+</script>
+
+</body>
+</html>
